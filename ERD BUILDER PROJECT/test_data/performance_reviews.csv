@@ -1,0 +1,6 @@
+id,employee_id,review_date,manager_rating,peer_rating,comments
+1,1,2023-12-15,4.5,4.8,"Excellent year, great leadership"
+2,2,2023-12-16,3.8,4.0,"Met expectations, needs to improve communication"
+3,3,2023-12-14,4.2,4.5,"Great technical skills"
+4,4,2023-12-18,2.5,3.0,"Performance improvement plan recommended"
+5,5,2023-12-20,4.9,5.0,"Outstanding performance, promote immediately"

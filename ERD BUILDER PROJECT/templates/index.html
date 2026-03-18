@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERD Builder — Visual Database Designer</title>
+  <meta name="description"
+    content="Visual Entity-Relationship Diagram builder. Upload CSVs, paste SQL, or build from scratch. Export to PNG, SVG, or SQL.">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+  <div class="app-wrapper">
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+
+      <!-- Logo + Theme Toggle -->
+      <div class="logo">
+        <div class="logo-icon">E</div>
+        <h1>ERD Builder</h1>
+        <div class="logo-actions">
+          <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Search tables…">
+      </div>
+
+      <!-- Data Upload -->
+      <div class="section-card">
+        <h3>Upload Data Files</h3>
+        <div class="file-input-wrap">
+          <input type="file" id="folderInput" multiple accept=".csv,.xlsx,.xls,.json,.parquet,.pdf,.docx">
+          <div class="file-input-label">
+            <span>📄</span>
+            <span class="file-input-text">Select files…</span>
+          </div>
+        </div>
+
+        <div class="file-input-wrap" style="margin-top:8px">
+          <input type="file" id="folderDirInput" webkitdirectory directory multiple>
+          <div class="file-input-label">
+            <span>📂</span>
+            <span class="file-input-text">Or select folder…</span>
+          </div>
+        </div>
+        <div style="margin-top:8px">
+          <button class="btn btn-primary btn-full" id="btnAnalyze">Analyze Files</button>
+        </div>
+      </div>
+
+      <!-- Database Connect -->
+      <div class="section-card">
+        <h3>Connect Database</h3>
+        <div class="file-input-wrap">
+          <input type="file" id="dbInput" accept=".db,.sqlite,.sqlite3">
+          <div class="file-input-label">
+            <span>🗄️</span>
+            <span class="file-input-text">Select SQLite DB…</span>
+          </div>
+        </div>
+        <div style="margin-top:8px">
+          <button class="btn btn-primary btn-full" id="btnConnectDB">Visualize Database</button>
+        </div>
+      </div>
+
+      <!-- Schema Input -->
+      <div class="section-card">
+        <h3>Paste Schema</h3>
+        <textarea id="schemaInput" placeholder="CREATE TABLE users (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  dept_id INTEGER REFERENCES departments(id)
+);
+
+-- or custom syntax:
+Table Users {
+  id INTEGER
+  name TEXT
+}"></textarea>
+        <div style="margin-top:8px">
+          <button class="btn btn-primary btn-full" id="btnParse">Parse Schema</button>
+        </div>
+      </div>
+
+      <!-- Build -->
+      <div class="section-card">
+        <h3>Build</h3>
+        <div class="btn-group">
+          <button class="btn btn-accent btn-sm" id="btnAddTable">➕ Add Table</button>
+          <button class="btn btn-secondary btn-sm" id="btnUndo" title="Ctrl+Z">↩ Undo</button>
+          <button class="btn btn-secondary btn-sm" id="btnRedo" title="Ctrl+Y">↪ Redo</button>
+        </div>
+      </div>
+
+      <!-- Layout -->
+      <div class="section-card">
+        <h3>Layout</h3>
+        <div class="btn-group">
+          <button class="btn btn-accent btn-sm" id="btnTestData">🧪 Demo</button>
+          <button class="btn btn-secondary btn-sm" id="btnForceLayout">🌀 Force</button>
+          <button class="btn btn-secondary btn-sm" id="btnReset">📐 Grid</button>
+          <button class="btn btn-secondary btn-sm" id="btnFit">⊞ Fit</button>
+        </div>
+      </div>
+
+      <!-- Save / Load -->
+      <div class="section-card">
+        <h3>Save &amp; Load</h3>
+        <div class="btn-group">
+          <button class="btn btn-primary btn-sm" id="btnSave">💾 Save</button>
+          <button class="btn btn-secondary btn-sm" id="btnLoad">📂 Load</button>
+          <button class="btn btn-secondary btn-sm" id="btnSaveJSON">📤 JSON</button>
+          <button class="btn btn-secondary btn-sm" id="btnLoadJSON">📥 Import</button>
+        </div>
+        <input type="file" id="jsonFileInput" accept=".json" style="display:none">
+      </div>
+
+      <!-- Export -->
+      <div class="section-card">
+        <h3>Export</h3>
+        <div class="btn-group">
+          <button class="btn btn-secondary btn-sm" id="btnExportPNG">🖼 PNG</button>
+          <button class="btn btn-secondary btn-sm" id="btnExportSVG">📐 SVG</button>
+          <button class="btn btn-secondary btn-sm" id="btnExportSQL">📄 SQL</button>
+        </div>
+      </div>
+
+      <!-- Shortcuts -->
+      <div class="section-card">
+        <h3>Shortcuts</h3>
+        <div style="font-size:10px;color:var(--text-muted);line-height:2">
+          <kbd
+            style="background:var(--bg-secondary);padding:2px 5px;border-radius:3px;font-size:9px;border:1px solid var(--border)">R</kbd>
+          Grid reset
+          <kbd
+            style="background:var(--bg-secondary);padding:2px 5px;border-radius:3px;font-size:9px;border:1px solid var(--border)">F</kbd>
+          Fit all
+          <kbd
+            style="background:var(--bg-secondary);padding:2px 5px;border-radius:3px;font-size:9px;border:1px solid var(--border)">G</kbd>
+          Snap grid<br>
+          <kbd
+            style="background:var(--bg-secondary);padding:2px 5px;border-radius:3px;font-size:9px;border:1px solid var(--border)">Ctrl+Z</kbd>
+          Undo
+          <kbd
+            style="background:var(--bg-secondary);padding:2px 5px;border-radius:3px;font-size:9px;border:1px solid var(--border)">Ctrl+Y</kbd>
+          Redo
+          <kbd
+            style="background:var(--bg-secondary);padding:2px 5px;border-radius:3px;font-size:9px;border:1px solid var(--border)">Ctrl+A</kbd>
+          Select all<br>
+          <kbd
+            style="background:var(--bg-secondary);padding:2px 5px;border-radius:3px;font-size:9px;border:1px solid var(--border)">Ctrl+S</kbd>
+          Save
+          <kbd
+            style="background:var(--bg-secondary);padding:2px 5px;border-radius:3px;font-size:9px;border:1px solid var(--border)">Del</kbd>
+          Delete selected<br>
+          <span style="color:var(--text-secondary)">Dbl-click header</span> = Collapse<br>
+          <span style="color:var(--text-secondary)">Shift+click</span> = Multi-select<br>
+          <span style="color:var(--text-secondary)">Shift+drag</span> = Box select<br>
+          <span style="color:var(--text-secondary)">Right-click</span> = Context menu
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div id="statusBar" class="status-bar"></div>
+    </aside>
+
+    <!-- ===== Canvas Area ===== -->
+    <main class="canvas-area">
+      <canvas id="canvas"></canvas>
+
+      <!-- Tooltip -->
+      <div class="canvas-tooltip" id="canvasTooltip"></div>
+
+      <!-- Selection count -->
+      <div class="selection-count" id="selectionCount">0 selected</div>
+
+      <!-- Stats -->
+      <div class="stats-badge" id="stats">
+        Tables: <span>0</span> | Connections: <span>0</span>
+      </div>
+
+      <!-- Minimap -->
+      <div class="minimap"><canvas></canvas></div>
+
+      <!-- Snap indicator -->
+      <div class="snap-indicator" id="snapIndicator" title="Toggle snap (G)">SNAP</div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#5b9cf5"></div>FK
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#fdd835"></div>Match
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#e53935"></div>Multi
+        </div>
+      </div>
+
+      <!-- Zoom Controls -->
+      <div class="canvas-controls">
+        <button class="btn" id="btnZoomIn" title="Zoom In">+</button>
+        <button class="btn" id="btnZoomOut" title="Zoom Out">−</button>
+        <div class="separator"></div>
+        <button class="btn" id="btnFitCanvas" title="Fit All">⊞</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== Context Menu ===== -->
+  <div class="context-menu" id="contextMenu"></div>
+
+  <!-- ===== Add/Edit Table Modal ===== -->
+  <div class="modal-overlay" id="tableModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Table</h2>
+        <button class="modal-close"
+          onclick="document.getElementById('tableModal').classList.remove('visible')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Table Name</label>
+          <input type="text" class="form-input" id="tableNameInput" placeholder="e.g. users">
+        </div>
+        <div class="form-group">
+          <label>Columns (one per line: name TYPE)</label>
+          <textarea class="form-input" id="tableColumnsInput" rows="8" placeholder="id INTEGER
+name TEXT
+email TEXT
+created_at DATE" style="font-family:'JetBrains Mono',monospace;font-size:12px;min-height:150px"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary"
+          onclick="document.getElementById('tableModal').classList.remove('visible')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitTableModal()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Add Column Modal ===== -->
+  <div class="modal-overlay" id="columnModal">
+    <div class="modal" style="width:360px">
+      <div class="modal-header">
+        <h2 id="colModalTitle">Add Column</h2>
+        <button class="modal-close"
+          onclick="document.getElementById('columnModal').classList.remove('visible')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Column Name</label>
+          <input type="text" class="form-input" id="colNameInput" placeholder="e.g. status">
+        </div>
+        <div class="form-group">
+          <label>Data Type</label>
+          <select class="form-select" id="colTypeSelect">
+            <option value="INTEGER">INTEGER</option>
+            <option value="TEXT" selected>TEXT</option>
+            <option value="FLOAT">FLOAT</option>
+            <option value="BOOLEAN">BOOLEAN</option>
+            <option value="DATE">DATE</option>
+            <option value="TIMESTAMP">TIMESTAMP</option>
+            <option value="BLOB">BLOB</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary"
+          onclick="document.getElementById('columnModal').classList.remove('visible')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitColumnModal()">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Color Picker Modal ===== -->
+  <div class="modal-overlay" id="colorModal">
+    <div class="modal" style="width:320px">
+      <div class="modal-header">
+        <h2 id="colorModalTitle">Table Color</h2>
+        <button class="modal-close"
+          onclick="document.getElementById('colorModal').classList.remove('visible')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="colorGrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px"></div>
+        <style>
+          .color-swatch {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid var(--border);
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--text-muted);
+          }
+
+          .color-swatch:hover {
+            border-color: var(--accent);
+            transform: scale(1.08);
+          }
+        </style>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/canvas.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+
+</html>

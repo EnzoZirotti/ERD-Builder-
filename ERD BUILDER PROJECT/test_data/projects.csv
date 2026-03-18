@@ -1,0 +1,8 @@
+id,name,department_id,budget,start_date,end_date,status
+1,Website Redesign,1,150000,2024-01-15,2024-06-30,active
+2,Q1 Campaign,2,80000,2024-01-01,2024-03-31,completed
+3,HR Portal,3,60000,2024-02-01,2024-08-15,active
+4,Budget Forecast,4,25000,2024-03-01,2024-04-30,active
+5,Sales Dashboard,5,45000,2024-01-10,2024-05-20,active
+6,Mobile App,1,200000,2024-04-01,2024-12-31,planning
+7,Brand Refresh,2,120000,2024-06-01,2024-09-30,planning

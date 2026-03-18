@@ -1,0 +1,6 @@
+id,asset_id,maintenance_date,description,cost,technician_name,status
+1,5,2023-05-10,"Screen replacement due to crack",300,TechFix Inc.,Completed
+2,2,2023-04-15,"Battery replacement",150,In-house IT,Completed
+3,1,2023-06-01,"Keyboard cleaning",50,In-house IT,Completed
+4,4,2023-03-20,"Leg adjustment mechanism repair",100,OfficeDepot Service,In Progress
+5,5,2023-07-01,"Software re-image",0,In-house IT,Pending

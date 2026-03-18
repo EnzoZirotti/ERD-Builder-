@@ -1,0 +1,6 @@
+id,name,category,price,stock_quantity,supplier_id
+1,Widget Pro,Hardware,500.00,200,1
+2,DataSync,Software,300.00,999,2
+3,CloudPack,Software,1500.00,999,3
+4,SensorKit,Hardware,1500.00,50,1
+5,AnalyticsPro,Software,1500.00,999,2

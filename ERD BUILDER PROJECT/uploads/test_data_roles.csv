@@ -1,0 +1,6 @@
+id,title,level,min_salary,max_salary
+1,Junior Developer,1,55000,75000
+2,Senior Developer,2,85000,115000
+3,Manager,3,120000,160000
+4,Analyst,2,65000,90000
+5,Intern,0,40000,60000

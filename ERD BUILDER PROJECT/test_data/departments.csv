@@ -1,0 +1,6 @@
+id,name,location,budget,manager_id
+1,Engineering,Building A,500000,3
+2,Marketing,Building B,300000,7
+3,Human Resources,Building C,200000,12
+4,Finance,Building D,400000,15
+5,Sales,Building B,350000,20

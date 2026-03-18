@@ -1,0 +1,6 @@
+id,city,address,country,capacity,department_id
+1,New York,123 Broadway,USA,500,1
+2,London,10 Downing St,UK,200,2
+3,San Francisco,1 Market St,USA,300,3
+4,Tokyo,Shibuya Crossing,Japan,150,4
+5,Berlin,Alexanderplatz,Germany,100,5

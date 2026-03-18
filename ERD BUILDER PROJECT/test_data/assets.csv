@@ -1,0 +1,6 @@
+id,name,serial_number,category,purchase_date,purchase_cost,current_value,status,assigned_to_employee_id
+1,MacBook Pro M2,S/N-12345,Laptop,2023-01-01,2500,2200,In Use,1
+2,Dell XPS 15,S/N-67890,Laptop,2022-06-15,2000,1500,In Use,2
+3,Herman Miller Aeron,S/N-11223,Furniture,2021-03-10,1200,900,In Use,3
+4,Standing Desk,S/N-44556,Furniture,2021-03-12,800,600,In Storage,
+5,iPhone 14,S/N-77889,Mobile,2023-02-20,1000,900,Repair,4

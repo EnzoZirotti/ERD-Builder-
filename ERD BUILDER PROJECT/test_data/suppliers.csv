@@ -1,0 +1,4 @@
+id,company_name,contact_email,phone,country,rating
+1,TechParts Ltd,orders@techparts.com,555-0201,USA,4.5
+2,SoftSource Inc,sales@softsource.com,555-0202,Canada,4.8
+3,CloudVendor Co,support@cloudvendor.com,555-0203,UK,4.2

@@ -1,0 +1,7 @@
+id,order_id,invoice_date,due_date,amount,paid,payment_method
+1,1,2024-01-21,2024-02-20,5000.00,true,credit_card
+2,2,2024-02-16,2024-03-18,7500.00,true,bank_transfer
+3,3,2024-01-26,2024-02-25,6000.00,true,credit_card
+4,4,2024-03-02,2024-04-01,12000.00,false,pending
+5,5,2024-03-11,2024-04-10,7500.00,false,pending
+6,6,2024-03-16,2024-04-15,4500.00,false,pending

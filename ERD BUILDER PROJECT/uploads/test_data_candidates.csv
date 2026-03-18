@@ -1,0 +1,6 @@
+id,first_name,last_name,email,phone,linkedin_url,application_date,status,position_applied_for
+1,John,Doe,john.doe@email.com,555-0101,linkedin.com/in/jdoe,2023-01-15,Interviewing,Senior Developer
+2,Jane,Smith,jane.smith@email.com,555-0102,linkedin.com/in/jsmith,2023-01-16,Rejected,Product Manager
+3,Bob,Johnson,bob.j@email.com,555-0103,linkedin.com/in/bjohnson,2023-01-18,Offer Extended,Waitstaff
+4,Alice,Williams,alice.w@email.com,555-0104,linkedin.com/in/awilliams,2023-01-20,Hired,HR Generalist
+5,Charlie,Brown,charlie.b@email.com,555-0105,linkedin.com/in/cbrown,2023-01-22,Screening,Junior Developer

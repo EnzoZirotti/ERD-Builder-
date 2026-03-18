@@ -1,0 +1,6 @@
+id,company_name,contact_email,phone,industry,account_manager_id
+1,Acme Corp,contact@acme.com,555-0101,Technology,14
+2,Global Inc,info@global.com,555-0102,Finance,20
+3,Bright Solutions,hello@bright.com,555-0103,Healthcare,14
+4,Peak Industries,sales@peak.com,555-0104,Manufacturing,9
+5,Nova Labs,contact@nova.com,555-0105,Technology,17

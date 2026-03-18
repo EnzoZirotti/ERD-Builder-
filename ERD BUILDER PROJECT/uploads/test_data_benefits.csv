@@ -1,0 +1,6 @@
+id,name,provider,cost_per_employee,coverage_level
+1,Health Insurance,BlueCross,500,Gold
+2,Dental Insurance,Delta,50,Standard
+3,401k Match,Fidelity,0,5% Match
+4,Gym Membership,Equinox,100,All Access
+5,Commuter Benefits,TransitCheck,150,Monthly
